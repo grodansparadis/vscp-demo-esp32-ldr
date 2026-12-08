@@ -1,0 +1,30 @@
+menu "VSCP LDR node"
+config LDR_WIFI_SSID
+    string "Wi-Fi SSID"
+    default ""
+config LDR_WIFI_PASSWORD
+    string "Wi-Fi password"
+    default ""
+config LDR_VSCP_HOST
+    string "VSCP daemon IPv4 hostname or address"
+    default ""
+config LDR_VSCP_PORT
+    int "VSCP daemon port"
+    range 1 65535
+    default 9598
+config LDR_VSCP_USER
+    string "VSCP daemon user"
+    default ""
+config LDR_VSCP_PASSWORD
+    string "VSCP daemon password"
+    default ""
+config LDR_MDF_URL
+    string "MDF URL (at most 32 ASCII bytes, or empty)"
+    default ""
+config LDR_OTA_URL
+    string "HTTPS URL of application binary (empty disables OTA)"
+    default ""
+config LDR_OTA_NTP
+    string "SNTP hostname used for OTA certificate validation"
+    default "pool.ntp.org"
+endmenu

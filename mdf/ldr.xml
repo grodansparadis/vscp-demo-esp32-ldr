@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vscp>
+  <module>
+    <level>2</level>
+    <changed>2026-11-30</changed>
+    <name>ESP32 LDR</name>
+    <model>VSCP-ESP32-LDR</model>
+    <version>1.1.0</version>
+    <description lang="en">Wi-Fi light-threshold node for a VSCP TCP/IP daemon. OTA uses HTTPS and a physical boot request.</description>
+    <buffersize>512</buffersize>
+    <registers>
+      <reg name="Dark threshold" page="0" offset="0" min="0" max="98" access="rw" default="25">
+        <description lang="en">Dark condition asserts at or below this ADC percentage.</description>
+      </reg>
+      <reg name="Bright threshold" page="0" offset="1" min="2" max="100" access="rw" default="75">
+        <description lang="en">Bright condition asserts at or above this ADC percentage.</description>
+      </reg>
+      <reg name="Hysteresis" page="0" offset="2" min="1" max="50" access="rw" default="5">
+        <description lang="en">Percentage points. Dark clears at low + hysteresis and bright clears at high - hysteresis. Low + twice hysteresis must be at most high.</description>
+      </reg>
+      <reg name="Debounce samples" page="0" offset="3" min="1" max="50" access="rw" default="3">
+        <description lang="en">Consecutive samples required for a transition. Each sample interval is 100 ms.</description>
+      </reg>
+      <reg name="Zone" page="0" offset="4" access="rw" default="0"/>
+      <reg name="Subzone" page="0" offset="5" access="rw" default="0"/>
+      <reg name="ADC percent" page="0" offset="16" min="0" max="100" access="r">
+        <description lang="en">Most recent successful ADC reading in percent of full-scale counts.</description>
+      </reg>
+      <reg name="ADC raw MSB" page="0" offset="17" access="r"/>
+      <reg name="ADC raw LSB" page="0" offset="18" access="r"/>
+      <reg name="Sensor state" page="0" offset="19" min="0" max="7" access="r">
+        <description lang="en">Bit 0 dark, bit 1 bright, bit 2 last ADC sample valid.</description>
+      </reg>
+    </registers>
+    <remotevars>
+      <remotevar name="Dark threshold" type="uint8_t" page="0" offset="0" access="rw" default="25" min="0" max="98"/>
+      <remotevar name="Bright threshold" type="uint8_t" page="0" offset="1" access="rw" default="75" min="2" max="100"/>
+      <remotevar name="Hysteresis" type="uint8_t" page="0" offset="2" access="rw" default="5" min="1" max="50"/>
+      <remotevar name="Debounce samples" type="uint8_t" page="0" offset="3" access="rw" default="3" min="1" max="50"/>
+      <remotevar name="Zone" type="uint8_t" page="0" offset="4" access="rw" default="0"/>
+      <remotevar name="Subzone" type="uint8_t" page="0" offset="5" access="rw" default="0"/>
+      <remotevar name="ADC percent" type="uint8_t" page="0" offset="16" access="r"/>
+      <remotevar name="ADC count" type="uint16_t" page="0" offset="17" access="r"/>
+      <remotevar name="Sensor state" type="uint8_t" page="0" offset="19" access="r"/>
+    </remotevars>
+    <events>
+      <event name="Threshold condition asserted" class="20" type="3" priority="3" dir="out">
+        <data name="Condition index (0 dark, 1 bright)" offset="0"/>
+        <data name="Zone" offset="1"/>
+        <data name="Subzone" offset="2"/>
+      </event>
+      <event name="Threshold condition cleared" class="20" type="4" priority="3" dir="out">
+        <data name="Condition index (0 dark, 1 bright)" offset="0"/>
+        <data name="Zone" offset="1"/>
+        <data name="Subzone" offset="2"/>
+      </event>
+      <event name="Node heartbeat" class="1026" type="2" priority="3" dir="out"/>
+      <event name="Who is there" class="0" type="31" dir="in"/>
+      <event name="Who is there response" class="1024" type="32" priority="3" dir="out"/>
+      <event name="Read register" class="1024" type="1" dir="in"/>
+      <event name="Write register" class="1024" type="2" dir="in"/>
+      <event name="Register response" class="1024" type="3" priority="3" dir="out"/>
+    </events>
+  </module>
+</vscp>
